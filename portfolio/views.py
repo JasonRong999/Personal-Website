@@ -200,7 +200,11 @@ def home(request):
         "instagram": "rongzhiyuan999",
         "projects": projects,
         "resume_entries": resume_entries,
-        "skills": ["Django", "Python", "Java", "JavaScript", "React", "CSS", "UI/UX improvement", "C++", "HTML", "ClaudeCode", "CodeX", "RESTframework", "JSX", "JavaScript", "Node.js", "Spring Boot", "SQL", "MySQL", "Frontend craft", "Backend development", "Agile methodologies", "Team collaboration"],
+        "skills": [
+            "Python", "JavaScript", "Java", "TypeScript", "C++", "SQL", "MongoDB",
+            "React", "Next.js", "Django", "Spring Boot", "Node.js", "CSS3", "Tailwind CSS", "HTML5",
+            "Git", "GitHub", "Linux", "MySQL", "REST APIs", "AWS", "JWT Authentication", "Vercel",
+        ],
     }
     return render(request, "portfolio/home.html", context)
 
