@@ -389,20 +389,68 @@ h3 {
   text-decoration: underline;
 }
 
-.project-detail {
-  max-width: 58rem;
-  margin-inline: auto;
+body.project-detail-page {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.95)),
+    url("../img/painting-bg.jpg");
 }
 
-.project-detail img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block: 1.5rem;
+.project-detail-page::before {
+  display: none;
+}
+
+.project-detail {
+  max-width: 65rem;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.project-detail-header {
+  margin-block: 2.5rem 1.5rem;
+}
+
+.project-detail h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.project-detail h2 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
 }
 
 .project-detail .lead {
+  max-width: 75ch;
   margin-block: 1rem;
+}
+
+.project-writeup {
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--faint-line);
+}
+
+.project-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem;
+}
+
+.project-figure {
+  margin: 0;
+}
+
+.project-figure a {
+  display: block;
+}
+
+.project-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-figure figcaption {
+  padding-top: 0.65rem;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .project-card p,

@@ -5,19 +5,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ project.name }} | Jason Rong</title>
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=25">
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=26">
 </head>
-<body>
+<body class="project-detail-page">
   <main class="section project-detail">
     <a class="resume-link" href="{% url 'home' %}#projects">← Back to projects</a>
-    <div class="section-heading">
+    <header class="project-detail-header">
       <p class="eyebrow">{{ project.kind }}</p>
       <h1>{{ project.name }}</h1>
-    </div>
-    <p class="lead">{{ project.description }}</p>
-    <img src="{% static project.image %}" alt="{{ project.image_alt }}" decoding="async">
-    {% for detail in project.details %}
-      <p class="lead">{{ detail }}</p>
+      <p class="lead">{{ project.description }}</p>
+    </header>
+    <figure class="project-figure">
+      <a href="{% static project.image %}">
+        <img src="{% static project.image %}" alt="{{ project.image_alt }}" decoding="async">
+      </a>
+      <figcaption>{{ project.image_caption }}</figcaption>
+    </figure>
+    {% for section in project.sections %}
+      <section class="project-writeup">
+        <h2>{{ section.title }}</h2>
+        <p class="lead">{{ section.description }}</p>
+        {% if section.figures %}
+          <div class="project-figures">
+            {% for figure in section.figures %}
+              <figure class="project-figure">
+                <a href="{% static figure.image %}">
+                  <img src="{% static figure.image %}" alt="{{ figure.alt }}" loading="lazy" decoding="async">
+                </a>
+                <figcaption>{{ figure.caption }}</figcaption>
+              </figure>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </section>
     {% endfor %}
   </main>
 </body>
