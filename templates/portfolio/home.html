@@ -5,8 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ name }} | Personal Website</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=24">
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=25">
 </head>
 <body>
   <header class="site-header">
@@ -70,7 +69,7 @@
       <div class="education-layout">
         <img class="education-logo" src="{% static 'portfolio/img/uci-logo.png' %}" alt="UC Irvine Anteaters logo" loading="lazy" decoding="async">
         <div class="education-copy">
-          <span>2024 - 2028</span>
+          <span>Sep 2024 – Expected Jun 2027</span>
           <h3><i>Bachelor of Science in Computer Science and Engineering</i></h3>
           <p>
             I am a student at the University of California, Irvine, studying Computer Science and Engineering.
@@ -110,12 +109,15 @@
       <div class="project-grid">
         {% for project in projects %}
           <article class="project-card">
-            <img src="{{ project.image }}" alt="{{ project.name }} preview" loading="lazy" decoding="async">
-            <div>
-              <p>{{ project.kind }}</p>
-              <h3>{{ project.name }}</h3>
-              <span>{{ project.description }}</span>
-            </div>
+            <a class="project-link" href="{{ project.url }}">
+              <img src="{% static project.image %}" alt="{{ project.image_alt }}" loading="lazy" decoding="async">
+              <div class="project-copy">
+                <p>{{ project.kind }}</p>
+                <h3>{{ project.name }}</h3>
+                <span>{{ project.description }}</span>
+                <strong class="project-action">{{ project.action }} <span aria-hidden="true">↗</span></strong>
+              </div>
+            </a>
           </article>
         {% endfor %}
       </div>
@@ -149,8 +151,8 @@
 
     <section class="section resume-section" id="resume">
       <div class="section-heading">
-        <p class="eyebrow">Experience snapshot</p>
-        <h2>Resume</h2>
+        <p class="eyebrow">Experience</p>
+        <h2>Work experience</h2>
       </div>
       <div class="timeline">
         {% for entry in resume_entries %}
@@ -173,7 +175,7 @@
           </article>
         {% endfor %}
       </div>
-      <a class="resume-link" href="{% static 'portfolio/docs/2026Resume.pdf' %}" target="_blank" rel="noreferrer">View full resume</a>
+      <a class="resume-link" href="{% static 'portfolio/docs/2027Rong.pdf' %}" target="_blank" rel="noreferrer">View full resume</a>
     </section>
   </main>
 

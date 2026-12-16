@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ project.name }} | Jason Rong</title>
+  <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}?v=25">
+</head>
+<body>
+  <main class="section project-detail">
+    <a class="resume-link" href="{% url 'home' %}#projects">← Back to projects</a>
+    <div class="section-heading">
+      <p class="eyebrow">{{ project.kind }}</p>
+      <h1>{{ project.name }}</h1>
+    </div>
+    <p class="lead">{{ project.description }}</p>
+    <img src="{% static project.image %}" alt="{{ project.image_alt }}" decoding="async">
+    {% for detail in project.details %}
+      <p class="lead">{{ detail }}</p>
+    {% endfor %}
+  </main>
+</body>
+</html>
